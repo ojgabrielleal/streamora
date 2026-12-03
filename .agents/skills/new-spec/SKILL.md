@@ -2,15 +2,15 @@
 name: new-spec
 description: >-
   Cria uma nova spec do Streamora a partir do que o usuário descrever usando
-  specs/_template/, conduz a análise e aprovação da spec e, somente após
-  aprovação, gera tasks.md (sem etapa de plan.md). Use quando o usuário pedir
-  para criar uma nova spec, formalizar uma demanda em spec ou avançar uma spec
-  aprovada para tarefas.
+  specs/_template/, exibe um resumo no chat, pergunta via formulário
+  (ask_question) se pode executar e, se aprovada, gera tasks.md (sem etapa de
+  plan.md) e aciona automaticamente a skill run-spec. Use quando o usuário pedir
+  para criar uma nova spec ou formalizar uma demanda em spec.
 ---
 
 # Nova Spec (`new-spec`)
 
-Fluxo para criação, revisão e geração de tarefas de specs no Streamora. Este fluxo substitui qualquer etapa de planejamento separado: não existe `plan.md`.
+Fluxo para criação, resumo, aprovação via formulário, geração de tarefas e acionamento da execução de specs no Streamora. Este fluxo substitui qualquer etapa de planejamento separado: não existe `plan.md`.
 
 ## Convenções e escopo de leitura
 
@@ -33,24 +33,29 @@ Fluxo para criação, revisão e geração de tarefas de specs no Streamora. Est
    - `## Fora do escopo`
    - `## Critérios de aceite` (checklist `- [ ]` observável e testável)
 4. Não crie `tasks.md` ainda e não edite código do projeto nesta etapa.
-5. Caso existam lacunas ou ambiguidades relevantes no pedido do usuário, destaque-as ao apresentar a spec.
+5. Caso existam lacunas ou ambiguidades relevantes no pedido do usuário, destaque-as no resumo apresentado na Etapa 2.
 
-## Etapa 2 — Análise e aprovação
+## Etapa 2 — Resumo no chat e aprovação via formulário
 
-1. Apresente o `specs/XXX-nome-da-spec/spec.md` criado ao usuário e peça que ele analise, solicite ajustes ou aprove a spec.
-2. Se o usuário pedir alterações, atualize `specs/XXX-nome-da-spec/spec.md` e aguarde nova confirmação.
-3. Não gere `tasks.md` nem inicie implementação antes da aprovação explícita da spec pelo usuário.
+1. Apresente no chat um **resumo objetivo da spec** criada (com link clicável para `specs/XXX-nome-da-spec/spec.md`), cobrindo:
+   - Objetivo principal;
+   - Principais requisitos e regras;
+   - O que fica fora do escopo;
+   - Critérios de aceite resumidos (e eventuais dúvidas ou pontos de atenção).
+2. Em seguida, chame a ferramenta `ask_question` (formulário de múltipla escolha) perguntando se pode aprovar e executar a spec, oferecendo opções claras, por exemplo:
+   - `(Recommended) Aprovar e executar a spec agora`
+   - `Aprovar apenas a spec e gerar tasks.md (sem executar)`
+   - `Solicitar ajustes na spec` (ou o usuário pode detalhar ajustes pela opção `Other` do formulário)
+3. Se o usuário pedir ajustes, atualize `specs/XXX-nome-da-spec/spec.md`, reapresente o resumo das mudanças no chat e pergunte novamente via `ask_question` antes de prosseguir.
+4. Não gere `tasks.md` nem inicie implementação antes da aprovação explícita no formulário.
 
-## Etapa 3 — Gerar `tasks.md`
+## Etapa 3 — Gerar `tasks.md` e acionar `run-spec`
 
-1. Após a aprovação da spec, leia `specs/_template/tasks.md`.
+1. Após a aprovação no formulário, leia `specs/_template/tasks.md`.
 2. Crie `specs/XXX-nome-da-spec/tasks.md` preservando a estrutura do template:
    - `# Tarefas - Spec XXX`
    - Lista de tarefas pequenas, ordenadas e verificáveis (`- [ ]`), cobrindo implementação, testes necessários, validações aplicáveis e revisão dos critérios de aceite.
    - Seção `## Validação` para registrar comandos executados, resultados e eventuais limitações.
 3. Não crie `plan.md`.
 4. Crie `specs/XXX-nome-da-spec/review.md` (usando `specs/_template/review.md`) apenas se houver uma revisão formal a registrar.
-
-## Próximo passo após `tasks.md`
-
-Quando o usuário solicitar a implementação da spec com `tasks.md` gerado, siga a skill `run-spec` (`.agents/skills/run-spec/SKILL.md`).
+5. Se o usuário aprovou a execução no formulário (`Aprovar e executar a spec agora`), leia e execute **imediatamente** a skill `run-spec` (`.agents/skills/run-spec/SKILL.md`) para implementar e validar a spec. Caso tenha escolhido apenas aprovar e gerar `tasks.md`, conclua apresentando o link de `tasks.md` e aguarde o comando para rodar `run-spec`.

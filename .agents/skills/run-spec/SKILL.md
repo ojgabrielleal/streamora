@@ -19,13 +19,14 @@ Fluxo para implementação e validação de uma spec que já possui `spec.md` ap
 ## Etapa 2 — Padrões e skills sob demanda
 
 - Ao alterar código Java ou frontend, leia `docs/code-standards.md`.
-- Se alguma task exigir criação ou alteração de banco/migrations, leia e siga `.agents/skills/new-migration/SKILL.md`.
+- Quando a spec precisar criar uma migration ou alterar o banco de dados, acione obrigatoriamente a skill `new-migration` lendo e executando `.agents/skills/new-migration/SKILL.md` antes de criar qualquer arquivo SQL.
 - Se houver mudança estrutural de diretórios ou camadas, leia e atualize `docs/project-structure.md`.
 
 ## Etapa 3 — Execução das tasks
 
 1. Execute os itens de `specs/XXX-nome-da-spec/tasks.md` na ordem definida, respeitando `## Regras` e `## Fora do escopo` da `spec.md`.
-2. Marque cada tarefa concluída com `- [x]` em `tasks.md` conforme avançar.
+2. Sempre que uma task envolver migration Flyway ou mudança de schema, delegue essa etapa ao fluxo da skill `new-migration` (`.agents/skills/new-migration/SKILL.md`), garantindo a criação da `V{N}__*.sql`, atualização de `docs/database-schema.dbml` e validação de `MigrationFilesTests`.
+3. Marque cada tarefa concluída com `- [x]` em `tasks.md` conforme avançar.
 
 ## Etapa 4 — Validação e fechamento
 
