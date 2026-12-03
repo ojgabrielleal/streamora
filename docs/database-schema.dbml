@@ -1,0 +1,46 @@
+Enum day_of_week {
+  MONDAY
+  TUESDAY
+  WEDNESDAY
+  THURSDAY
+  FRIDAY
+  SATURDAY
+  SUNDAY
+}
+
+Table users {
+  id "bigint unsigned" [pk, increment]
+  uuid char(36) [not null, unique]
+  fullname varchar(255) [not null]
+  nickname varchar(255) [not null]
+  username varchar(255) [not null]
+  password varchar(255) [not null]
+  role varchar(30) [not null, default: 'STANDARD']
+}
+
+Table playlists {
+  id "bigint unsigned" [pk, increment]
+  uuid char(36) [not null, unique]
+  name varchar(255) [not null]
+  m3u_file_name varchar(255) [null, note: 'Somente o nome do arquivo M3U, sem caminho de diretório']
+  is_base boolean [not null, default: false]
+  weight "int unsigned" [not null, default: 1, note: 'CHECK (weight > 0)']
+}
+
+Table schedules {
+  id "bigint unsigned" [pk, increment]
+  uuid char(36) [not null, unique]
+  playlist_id "bigint unsigned" [not null]
+  day_of_week day_of_week [not null]
+  start_time time [not null]
+  end_time time [not null]
+}
+
+Table settings {
+  id "bigint unsigned" [pk, increment]
+  uuid char(36) [not null, unique]
+  setting_key varchar(255) [not null, unique]
+  setting_value varchar(255) [not null]
+}
+
+Ref fk_playlist_schedules_playlist: schedules.playlist_id > playlists.id [delete: cascade, update: cascade]

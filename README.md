@@ -159,7 +159,7 @@ docker compose down
 
 ## Documentação Interna
 
-Consulte a pasta [`docs/`](docs/README.md) para padrões de código, estrutura do projeto, banco de dados e especificações.
+Consulte a pasta [`docs/`](docs/README.md) para padrões de código, estrutura do projeto e banco de dados.
 
 <p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
 

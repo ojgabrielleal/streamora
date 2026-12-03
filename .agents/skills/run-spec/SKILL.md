@@ -1,0 +1,38 @@
+---
+name: run-spec
+description: >-
+  Executa as tarefas de uma spec aprovada do Streamora a partir de tasks.md,
+  aplicando os padrões do projeto, acionando new-migration quando houver
+  alteração de banco, validando critérios de aceite e registrando a validação.
+  Use quando o usuário pedir para implementar, executar ou rodar uma spec.
+---
+
+# Executar Spec (`run-spec`)
+
+Fluxo para implementação e validação de uma spec que já possui `spec.md` aprovado e `tasks.md` gerado.
+
+## Etapa 1 — Preparação
+
+1. Leia somente `specs/XXX-nome-da-spec/spec.md` e `specs/XXX-nome-da-spec/tasks.md`. Não examine outras specs, salvo quando a tarefa exigir comparação ou contexto histórico.
+2. Se `tasks.md` ainda não existir, pare antes de codar e conduza a aprovação/geração das tasks seguindo `.agents/skills/new-spec/SKILL.md`.
+
+## Etapa 2 — Padrões e skills sob demanda
+
+- Ao alterar código Java ou frontend, leia `docs/code-standards.md`.
+- Se alguma task exigir criação ou alteração de banco/migrations, leia e siga `.agents/skills/new-migration/SKILL.md`.
+- Se houver mudança estrutural de diretórios ou camadas, leia e atualize `docs/project-structure.md`.
+
+## Etapa 3 — Execução das tasks
+
+1. Execute os itens de `specs/XXX-nome-da-spec/tasks.md` na ordem definida, respeitando `## Regras` e `## Fora do escopo` da `spec.md`.
+2. Marque cada tarefa concluída com `- [x]` em `tasks.md` conforme avançar.
+
+## Etapa 4 — Validação e fechamento
+
+1. Execute as validações aplicáveis:
+   - **Backend**: `./mvnw test`
+   - **Frontend**: `cd front-end && npm run lint && npm test && npm run build`
+2. Registre os comandos executados, seus resultados e eventuais limitações ou falhas preexistentes na seção `## Validação` de `tasks.md`.
+3. Revise todos os itens de `## Critérios de aceite` em `spec.md`, marcando `- [x]` nos verificados e informando eventuais pendências.
+4. Crie `specs/XXX-nome-da-spec/review.md` (usando `specs/_template/review.md`) apenas se houver uma revisão formal ou achados a registrar.
+5. Não crie commits automaticamente; aguarde a revisão do usuário.
